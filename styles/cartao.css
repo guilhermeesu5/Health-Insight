@@ -18,6 +18,7 @@
 }
 
 .cartao__cabecalho {
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -25,7 +26,12 @@
   margin-bottom: 18px;
 }
 
-.cartao__acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cartao__acoes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; max-width: 100%; }
+.cartao__acoes .seletor__campo { max-width: 100%; text-overflow: ellipsis; }
+
+@media screen and (min-width: 1024px) {
+  .cartao__acoes { align-items: flex-end; }
+}
 
 .cartao__titulo { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
 .cartao__subtitulo { color: var(--texto-terciario); font-size: 12px; }
