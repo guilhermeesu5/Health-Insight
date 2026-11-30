@@ -1,0 +1,55 @@
+.mapa {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.mapa__estados { display: block; width: 100%; height: auto; overflow: visible; }
+
+.mapa__estado {
+  fill: color-mix(in srgb, var(--verde-agua) var(--intensidade, 10%), var(--branco));
+  stroke: var(--branco);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mapa__estados:hover .mapa__estado { opacity: 0.55; }
+.mapa__estados:hover .mapa__estado:hover { opacity: 1; stroke: var(--verde-agua-escuro); stroke-width: 2px; }
+.mapa__estado--ativo { stroke: var(--texto); stroke-width: 2.4px; }
+
+.mapa__sigla {
+  fill: var(--texto);
+  font-size: 160px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.mapa__sigla--clara { fill: var(--branco); }
+
+.mapa__dica {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -12px 0 0 14px;
+  translate: 0 -100%;
+  padding: 8px 12px;
+  background: rgba(8, 20, 20, 0.88);
+  border-radius: var(--raio);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.mapa__dica--visivel { opacity: 1; }
+.mapa__dica strong { display: block; color: var(--branco); font-size: 13px; font-weight: 500; }
+.mapa__dica small { display: block; color: rgba(255, 255, 255, 0.45); font-size: 10px; }

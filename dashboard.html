@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Insight · Painel de Saúde Pública</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="moldura">
+  <aside class="barra-lateral">
+    <a class="barra-lateral__marca" href="#" aria-label="Health Insight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+    </a>
+    <nav class="barra-lateral__menu" aria-label="Seções">
+      <a class="barra-lateral__link barra-lateral__link--ativo" href="#visao-geral" aria-label="Visão geral">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+      </a>
+      <a class="barra-lateral__link" href="#vigilancia" aria-label="Vigilância epidemiológica">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+      </a>
+      <a class="barra-lateral__link" href="#rede" aria-label="Rede de atendimento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M12 8v4M10 10h4"/></svg>
+      </a>
+      <a class="barra-lateral__link" href="#territorio" aria-label="Território">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="painel" id="visao-geral">
+    <header class="cabecalho">
+      <div class="cabecalho__titulos">
+        <p class="cabecalho__sobretitulo">Painel de saúde pública · SUS</p>
+        <h1 class="cabecalho__titulo" id="estado-nome">Carregando…</h1>
+        <p class="cabecalho__descricao" id="estado-descricao">Buscando dados do IBGE</p>
+      </div>
+      <div class="cabecalho__acoes">
+        <label class="seletor">
+          <span class="seletor__rotulo">Estado</span>
+          <select class="seletor__campo" id="seletor-estado" aria-label="Escolher estado"></select>
+        </label>
+        <p class="status" id="status"><span class="status__ponto"></span>Conectando às fontes</p>
+      </div>
+    </header>
+
+    <p class="insight" id="insight" aria-live="polite"></p>
+
+    <section class="indicadores" aria-label="Indicadores principais">
+      <article class="indicador">
+        <div class="indicador__metrica">
+          <p class="indicador__rotulo">População estimada</p>
+          <p class="indicador__valor" data-indicador="populacao">—</p>
+          <p class="indicador__fonte">IBGE · estimativa anual</p>
+        </div>
+        <div class="indicador__metrica">
+          <p class="indicador__rotulo">Postos e UBS</p>
+          <p class="indicador__valor" data-indicador="atencaoBasica">—</p>
+          <p class="indicador__fonte" data-indicador="habitantesPorUbs">CNES · atenção básica</p>
+        </div>
+        <div class="indicador__metrica">
+          <p class="indicador__rotulo">Hospitais</p>
+          <p class="indicador__valor" data-indicador="hospitais">—</p>
+          <p class="indicador__fonte">CNES · gerais e especializados</p>
+        </div>
+      </article>
+      <article class="indicador indicador--destaque">
+        <div class="indicador__metrica">
+          <p class="indicador__rotulo" id="destaque-rotulo-1">Último período</p>
+          <p class="indicador__valor" id="destaque-valor-1">—</p>
+          <p class="indicador__fonte" id="destaque-fonte-1">Escolha uma doença</p>
+        </div>
+        <div class="indicador__metrica">
+          <p class="indicador__rotulo" id="destaque-rotulo-2">Total no período</p>
+          <p class="indicador__valor" id="destaque-valor-2">—</p>
+          <p class="indicador__fonte" id="destaque-fonte-2"></p>
+        </div>
+      </article>
+      <article class="indicador indicador--exportar">
+        <p class="indicador__rotulo">Exportar dados</p>
+        <p class="exportar__descricao" id="exportar-descricao">Indicadores, rede, causas e a curva escolhida.</p>
+        <div class="exportar__botoes">
+          <button class="exportar__botao" type="button" data-formato="csv">CSV</button>
+          <button class="exportar__botao exportar__botao--principal" type="button" data-formato="xlsx">Excel</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="grade">
+      <article class="cartao cartao--epidemia" id="vigilancia">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo" id="epidemia-titulo">Curva da dengue</h2>
+            <p class="cartao__subtitulo" id="epidemia-subtitulo">Últimas 26 semanas epidemiológicas</p>
+          </div>
+          <div class="cartao__acoes">
+            <select class="seletor__campo" id="seletor-doenca" aria-label="Escolher doença">
+              <optgroup label="Arboviroses · InfoDengue">
+                <option value="dengue">Dengue</option>
+                <option value="chikungunya">Chikungunya</option>
+                <option value="zika">Zika</option>
+              </optgroup>
+              <optgroup label="Respiratórias · SIVEP-Gripe">
+                <option value="srag">SRAG (todas as causas)</option>
+                <option value="influenza">Influenza (gripe)</option>
+                <option value="covid">Covid-19</option>
+                <option value="vsr">Vírus sincicial (VSR)</option>
+              </optgroup>
+              <optgroup label="Hospitalar · SIH-SUS">
+                <option value="cancer">Câncer (oncologia)</option>
+              </optgroup>
+            </select>
+          <div class="legenda">
+            <span class="legenda__item legenda__item--estimado" id="legenda-linha">Estimados</span>
+            <span class="legenda__item legenda__item--notificado" id="legenda-barra">Notificados</span>
+          </div>
+          </div>
+        </header>
+        <div class="grafico" id="grafico-epidemia" role="img" aria-label="Série semanal de casos de dengue"></div>
+      </article>
+
+      <article class="cartao cartao--alertas">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo" id="panorama-titulo">Panorama</h2>
+            <p class="cartao__subtitulo" id="panorama-subtitulo">Resumo da doença escolhida</p>
+          </div>
+        </header>
+        <div class="panorama" id="panorama"></div>
+      </article>
+
+      <article class="cartao cartao--mapa" id="territorio">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo">Brasil por população</h2>
+            <p class="cartao__subtitulo">Clique em um estado para explorar</p>
+          </div>
+        </header>
+        <div class="mapa" id="mapa"></div>
+      </article>
+
+      <article class="cartao cartao--rede" id="rede">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo">Rede de atendimento</h2>
+            <p class="cartao__subtitulo">Estabelecimentos ativos no CNES por tipo</p>
+          </div>
+        </header>
+        <ul class="rede" id="rede-lista"></ul>
+      </article>
+
+      <article class="cartao cartao--uti">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo">UTI e investimento</h2>
+            <p class="cartao__subtitulo">SIVEP-Gripe e SIH-SUS</p>
+          </div>
+        </header>
+        <div class="uti" id="uti"></div>
+      </article>
+
+      <article class="cartao cartao--causas">
+        <header class="cartao__cabecalho">
+          <div>
+            <h2 class="cartao__titulo">Principais causas de internação</h2>
+            <p class="cartao__subtitulo">Tratamentos clínicos mais frequentes no SIH-SUS em 2026</p>
+          </div>
+        </header>
+        <ul class="rede rede--colunas" id="causas"></ul>
+      </article>
+    </section>
+  </main>
+  </div>
+
+  <script src="scripts/comum.js"></script>
+  <script src="scripts/graficos.js"></script>
+  <script src="scripts/mapa.js"></script>
+  <script src="scripts/dashboard.js"></script>
+  <script src="scripts/exportacao.js"></script>
+</body>
+</html>

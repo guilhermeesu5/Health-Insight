@@ -1,0 +1,38 @@
+.uti { display: grid; gap: 18px; }
+
+.uti__ocupacao { display: flex; align-items: center; gap: 18px; }
+.uti__anel { width: 96px; height: 96px; flex-shrink: 0; transform: rotate(-90deg); }
+.uti__trilho { fill: none; stroke: var(--cor-de-fundo); stroke-width: 8; }
+
+.uti__progresso {
+  fill: none;
+  stroke: var(--verde-agua);
+  stroke-width: 8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--curva-saida);
+}
+
+.uti__numero { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.uti__rotulo { color: var(--texto-terciario); font-size: 11px; }
+
+.uti__colunas { display: flex; align-items: flex-end; gap: 6px; height: 72px; }
+
+.uti__coluna {
+  flex: 1;
+  height: var(--altura);
+  background: var(--verde-agua-claro);
+  border: 0;
+  border-radius: 1px;
+  cursor: pointer;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.8s var(--curva-saida), background-color 0.2s;
+}
+
+.uti__coluna:hover,
+.uti__coluna--ativa,
+.uti__colunas:not(:has(.uti__coluna--ativa)) .uti__coluna:last-child { background: var(--verde-agua); }
+.uti__coluna--ativa { box-shadow: 0 0 0 2px var(--branco), 0 0 0 4px var(--verde-agua-escuro); }
+.uti__coluna:focus-visible { outline: 2px solid var(--verde-agua-escuro); outline-offset: 2px; }
+.uti__legenda { display: flex; justify-content: space-between; color: var(--texto-terciario); font-size: 11px; }

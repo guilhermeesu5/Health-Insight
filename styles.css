@@ -1,0 +1,76 @@
+@import url("styles/barra-lateral.css");
+@import url("styles/cabecalho.css");
+@import url("styles/indicadores.css");
+@import url("styles/cartao.css");
+@import url("styles/graficos.css");
+@import url("styles/alertas.css");
+@import url("styles/mapa.css");
+@import url("styles/rede.css");
+@import url("styles/uti.css");
+@import url("styles/movimento.css");
+
+:root {
+  --verde-agua: #009994;
+  --verde-agua-escuro: #007a76;
+  --verde-agua-claro: rgba(0, 153, 148, 0.12);
+  --verde-agua-suave: rgba(0, 153, 148, 0.16);
+  --branco: #ffffff;
+  --vidro: rgba(255, 255, 255, 0.55);
+  --vidro-forte: rgba(0, 153, 148, 0.12);
+  --desfoque: blur(22px) saturate(140%);
+  --cor-de-fundo: rgba(13, 31, 30, 0.06);
+  --cor-de-borda: rgba(255, 255, 255, 0.85);
+  --texto: #0d1f1e;
+  --texto-escuro: #0d1f1e;
+  --texto-secundario: #4f6463;
+  --texto-terciario: #8a9b9a;
+  --alerta-1: #3fb68b;
+  --alerta-2: #e8b931;
+  --alerta-3: #ec8a2f;
+  --alerta-4: #e2554d;
+
+  --imagem-de-fundo: url("assets/fundo-saude.png");
+  --fonte-principal: "Poppins", system-ui, sans-serif;
+  --raio: 12px;
+  --raio-grande: 22px;
+  --espaco: 16px;
+  --sombra: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 40px -24px rgba(13, 31, 30, 0.22);
+  --curva-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background-color: #f2f4f4;
+  color: var(--texto);
+  font-family: var(--fonte-principal);
+  font-size: 14px;
+  font-feature-settings: "tnum";
+}
+
+/* Ilustração de saúde fixa atrás do vidro. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--imagem-de-fundo) center bottom / cover;
+}
+
+.moldura {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media screen and (min-width: 1024px) {
+  .moldura {
+    flex-direction: row;
+    min-height: calc(100vh - 64px);
+    margin: 32px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 1px solid var(--cor-de-borda);
+    border-radius: 32px;
+    box-shadow: 0 40px 80px -40px rgba(13, 31, 30, 0.25);
+  }
+}

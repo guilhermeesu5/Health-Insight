@@ -1,0 +1,50 @@
+.legenda { display: flex; gap: 14px; font-size: 11px; color: var(--texto-secundario); }
+.legenda__item { display: flex; align-items: center; gap: 6px; }
+.legenda__item[hidden] { display: none; }
+.legenda__item::before { content: ""; width: 14px; height: 2px; background: var(--verde-agua); }
+.legenda__item--notificado::before { height: 8px; width: 8px; background: var(--texto); border-radius: 1px; }
+
+.grafico { position: relative; flex: 1; min-height: 260px; }
+.grafico svg { width: 100%; height: 100%; overflow: visible; }
+
+.grafico__grade { stroke: var(--cor-de-borda); stroke-dasharray: 2 4; }
+.grafico__eixo { fill: var(--texto-terciario); font-size: 10px; }
+.grafico__faixa { fill: var(--verde-agua-suave); }
+.grafico__area { fill: url(#gradiente-area); }
+
+.grafico__linha {
+  fill: none;
+  stroke: var(--verde-agua);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenhar 1.4s var(--curva-saida) forwards;
+}
+
+.grafico__barra { fill: var(--texto); opacity: 0.7; }
+
+.grafico__mira { stroke: var(--texto); stroke-width: 1; opacity: 0; transition: opacity 0.15s; }
+.grafico__ponto { fill: var(--branco); stroke: var(--verde-agua); stroke-width: 2; opacity: 0; transition: opacity 0.15s; }
+.grafico--ativo .grafico__mira { opacity: 0.25; }
+.grafico--ativo .grafico__ponto { opacity: 1; }
+
+.dica {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px 12px;
+  background: rgba(8, 20, 20, 0.88);
+  border: 1px solid var(--cor-de-borda);
+  border-radius: var(--raio);
+  color: var(--branco);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.dica strong { display: block; font-size: 13px; font-weight: 500; }
+.grafico--ativo .dica { opacity: 1; }

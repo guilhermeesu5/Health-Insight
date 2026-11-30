@@ -1,0 +1,79 @@
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.indicador {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 18px;
+  background: var(--vidro);
+  backdrop-filter: var(--desfoque);
+  -webkit-backdrop-filter: var(--desfoque);
+  border: 1px solid var(--cor-de-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.indicador__metrica + .indicador__metrica {
+  padding-left: 18px;
+  border-left: 1px solid var(--cor-de-fundo);
+}
+
+.indicador__rotulo { color: var(--texto-secundario); font-size: 12px; }
+
+.indicador__valor {
+  margin: 10px 0 4px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.indicador__fonte { color: var(--texto-terciario); font-size: 11px; }
+
+.indicador--destaque {
+  background: var(--verde-agua);
+  border-color: var(--verde-agua);
+  color: var(--branco);
+}
+
+.indicador--destaque .indicador__rotulo,
+.indicador--destaque .indicador__fonte { color: rgba(255, 255, 255, 0.8); }
+.indicador--destaque .indicador__metrica + .indicador__metrica { border-color: rgba(255, 255, 255, 0.25); }
+
+.indicador--exportar { display: flex; flex-direction: column; gap: 8px; }
+.exportar__descricao { color: var(--texto-terciario); font-size: 11px; }
+.exportar__botoes { display: flex; gap: 8px; margin-top: auto; }
+
+.exportar__botao {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--verde-agua);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--verde-agua-escuro);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s var(--curva-saida);
+}
+
+.exportar__botao:hover { background: var(--verde-agua-claro); }
+.exportar__botao:active { transform: scale(0.97); }
+.exportar__botao:focus-visible { outline: 2px solid var(--verde-agua); outline-offset: 2px; }
+.exportar__botao:disabled { opacity: 0.5; cursor: progress; }
+.exportar__botao--principal { background: var(--verde-agua); color: var(--branco); }
+.exportar__botao--principal:hover { background: var(--verde-agua-escuro); }
+
+@media screen and (min-width: 1024px) {
+  .indicadores { grid-template-columns: 1.4fr 1fr minmax(220px, 0.6fr); gap: 16px; margin-bottom: 16px; }
+  .indicador { padding: 22px; }
+  .indicador__metrica + .indicador__metrica { padding-left: 22px; }
+  .indicador__valor { font-size: 34px; }
+}

@@ -1,0 +1,62 @@
+.barra-lateral {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco);
+  margin: 12px 12px 0;
+  padding: 10px;
+  background: var(--vidro);
+  backdrop-filter: var(--desfoque);
+  -webkit-backdrop-filter: var(--desfoque);
+  border: 1px solid var(--cor-de-borda);
+  border-radius: var(--raio-grande);
+}
+
+.barra-lateral__marca {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--verde-agua);
+}
+
+.barra-lateral__marca svg { width: 22px; stroke: var(--branco); }
+
+.barra-lateral__menu { display: flex; gap: 4px; }
+
+.barra-lateral__link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--texto-terciario);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.barra-lateral__link:hover { color: var(--texto); background: var(--cor-de-fundo); }
+.barra-lateral__link--ativo { color: var(--verde-agua); background: var(--vidro-forte); }
+
+.barra-lateral svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media screen and (min-width: 1024px) {
+  .barra-lateral {
+    /* Fica no meio da altura da tela, também ao rolar a página. */
+    position: sticky;
+    top: 50vh;
+    translate: 0 -50%;
+    flex-direction: column;
+    align-self: flex-start;
+    margin: calc(50vh - 32px) 0 20px 20px;
+    padding: 14px 10px;
+  }
+
+  .barra-lateral__menu { flex-direction: column; margin-top: 24px; }
+}

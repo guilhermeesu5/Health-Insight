@@ -1,0 +1,28 @@
+.rede { display: flex; flex-direction: column; gap: 14px; }
+
+@media screen and (min-width: 1024px) {
+  .rede--colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+}
+
+.rede__item { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.rede__nome { color: var(--texto-secundario); font-size: 12px; }
+.rede__total { font-weight: 600; font-size: 13px; }
+
+.rede__trilho {
+  grid-column: 1 / -1;
+  height: 6px;
+  background: var(--cor-de-fundo);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.rede__barra {
+  height: 100%;
+  background: var(--verde-agua);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--curva-saida);
+}
+
+.rede__item:first-child .rede__barra { background: var(--verde-agua-escuro); }
+.rede__item--carregando .rede__trilho { background: linear-gradient(90deg, var(--cor-de-fundo), var(--verde-agua-claro), var(--cor-de-fundo)) 0 0 / 200% 100%; animation: brilhar 1.4s linear infinite; }

@@ -1,9 +1,6 @@
-.venv/
+etl/brutos/
+Health Insight 1.0/
+.claude/
+node_modules/
+.vercel/
 __pycache__/
-*.pyc
-.env
-wallet/
-.ipynb_checkpoints/
-*.dbc
-*.dbf
-data/raw/

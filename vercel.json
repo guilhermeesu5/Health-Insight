@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/dashboard.html" },
+    { "source": "/proxy/infodengue/:caminho*", "destination": "https://info.dengue.mat.br/api/:caminho*" },
+    { "source": "/proxy/cnes/:caminho*", "destination": "https://apidadosabertos.saude.gov.br/cnes/:caminho*" }
+  ]
+}

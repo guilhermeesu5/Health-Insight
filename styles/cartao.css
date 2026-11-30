@@ -1,0 +1,60 @@
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--vidro);
+  backdrop-filter: var(--desfoque);
+  -webkit-backdrop-filter: var(--desfoque);
+  border: 1px solid var(--cor-de-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+
+.cartao__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cartao__acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+
+.cartao__titulo { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.cartao__subtitulo { color: var(--texto-terciario); font-size: 12px; }
+.cartao__nota { margin-top: auto; padding-top: 14px; color: var(--texto-terciario); font-size: 11px; }
+
+.selo {
+  padding: 3px 8px;
+  border: 1px dashed var(--texto-terciario);
+  border-radius: var(--raio);
+  color: var(--texto-secundario);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vazio { color: var(--texto-terciario); font-size: 13px; }
+
+@media screen and (min-width: 1024px) {
+  .grade {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+
+  .cartao { padding: 24px; }
+  .cartao--epidemia { grid-column: span 8; }
+  .cartao--alertas { grid-column: span 4; }
+  .cartao--mapa { grid-column: span 4; }
+  .cartao--rede { grid-column: span 4; }
+  .cartao--uti { grid-column: span 4; }
+  .cartao--causas { grid-column: span 12; }
+}
