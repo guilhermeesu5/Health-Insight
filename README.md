@@ -2,7 +2,7 @@
 
 Painel analítico da saúde pública brasileira. Junta dados abertos do SUS, do IBGE e da Fiocruz numa única tela: escolha um estado e veja a rede de atendimento, a curva de doenças, as internações em UTI, o investimento em internações e as principais causas de internação.
 
-**Acesse:** *(link da Vercel)*
+**Acesse:** https://health-insight-six.vercel.app
 
 ![Dashboard do Health Insight](docs/prints/dashboard.png)
 
