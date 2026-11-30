@@ -6,6 +6,12 @@ Painel analítico da saúde pública brasileira. Junta dados abertos do SUS, do 
 
 ![Dashboard do Health Insight](docs/prints/dashboard.png)
 
+### No celular
+
+O layout se adapta a telas pequenas: os cartões ficam em uma coluna e a barra lateral vira uma barra no topo.
+
+<img src="docs/prints/celular.png" alt="Health Insight na tela de um celular" width="320">
+
 ## O que o painel mostra
 
 - **Indicadores do estado:** população estimada (IBGE), postos e UBS, hospitais e quantos habitantes há para cada unidade de atenção básica (CNES).
